@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Adaugă recenzie{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <i class="fas fa-star"></i>
+                <h1>Recenzie pentru</h1>
+                <h2>{{ gym.name }}</h2>
+            </div>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label>Alege rating (1-5 stele)</label>
+                    <div class="star-rating-select">
+                        <select name="rating" class="form-control" required>
+                            <option value="">Selectează numărul de stele</option>
+                            <option value="5">★★★★★ (5 stele - Excelent)</option>
+                            <option value="4">★★★★☆ (4 stele - Foarte bine)</option>
+                            <option value="3">★★★☆☆ (3 stele - Bine)</option>
+                            <option value="2">★★☆☆☆ (2 stele - Slab)</option>
+                            <option value="1">★☆☆☆☆ (1 stea - Foarte slab)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Comentariu</label>
+                    <textarea name="comment" class="form-control" rows="5" placeholder="Scrie experiența ta la această sală..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-full">Trimite recenzia</button>
+                <a href="{{ url_for('gym_detail', gym_id=gym.id) }}" class="btn-secondary btn-full" style="margin-top: 10px; text-align: center; display: inline-block;">Anulează</a>
+            </form>
+        </div>
+    </div>
+</section>
+
+<style>
+.star-rating-select select {
+    font-size: 1.1rem;
+    padding: 12px;
+}
+</style>
+{% endblock %}

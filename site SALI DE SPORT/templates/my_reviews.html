@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Recenziile mele{% endblock %}
+
+{% block content %}
+<section class="my-reviews-section" style="padding: 60px 0; background: #f8f9fa; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 2.5rem; color: #2c3e50;">Recenziile <span style="color: #ff6b35;">mele</span></h1>
+            <p style="color: #6c757d;">Vezi toate recenziile pe care le-ai lăsat la sălile de sport</p>
+        </div>
+
+        {% if reviews %}
+            <div class="reviews-list">
+                {% for review in reviews %}
+                <div class="review-card" style="background: white; border-radius: 20px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s;">
+                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #e9ecef;">
+                        <div class="reviewer-info" style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-building" style="font-size: 1.2rem; color: #ff6b35;"></i>
+                            <strong style="font-size: 1.2rem; color: #2c3e50;">{{ review.gym.name }}</strong>
+                        </div>
+                        <div class="review-rating">
+                            {% for i in range(review.rating) %}
+                                <i class="fas fa-star" style="color: #ffc107;"></i>
+                            {% endfor %}
+                            {% for i in range(5 - review.rating) %}
+                                <i class="far fa-star" style="color: #ffc107;"></i>
+                            {% endfor %}
+                            <span style="margin-left: 8px; font-weight: bold; color: #ff6b35;">{{ review.rating }}/5</span>
+                        </div>
+                        <div class="review-date" style="color: #6c757d; font-size: 0.85rem;">
+                            <i class="far fa-calendar-alt"></i> {{ review.created_at.strftime('%d %B %Y') }}
+                        </div>
+                    </div>
+                    <div class="review-content" style="margin-bottom: 20px;">
+                        <p style="line-height: 1.6; color: #495057;">{{ review.comment }}</p>
+                    </div>
+                    <div class="review-actions" style="text-align: right;">
+                        <a href="{{ url_for('gym_detail', gym_id=review.gym.id) }}" class="btn-view-gym" style="display: inline-flex; align-items: center; gap: 8px; background: #ff6b35; color: white; padding: 10px 25px; border-radius: 30px; text-decoration: none; transition: all 0.3s;">
+                            <i class="fas fa-eye"></i> Vezi sala
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state" style="text-align: center; padding: 80px 40px; background: white; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <i class="fas fa-star-half-alt" style="font-size: 5rem; color: #6c757d; margin-bottom: 20px; opacity: 0.5;"></i>
+                <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: #2c3e50;">Nicio recenzie încă</h3>
+                <p style="color: #6c757d; margin-bottom: 30px;">Nu ai scris nicio recenzie până acum.</p>
+                <a href="{{ url_for('index') }}" class="btn-primary" style="background: #ff6b35; color: white; padding: 12px 30px; border-radius: 30px; text-decoration: none;">
+                    <i class="fas fa-search"></i> Explorează sălile
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

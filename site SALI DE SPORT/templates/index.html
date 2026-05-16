@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Acasă{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Săli de Sport <span>în Moldova</span></h1>
+            <p>Găsește cea mai bună sală de sport din Chișinău, Bălți, Tiraspol și alte orașe</p>
+        </div>
+    </div>
+</section>
+
+<section class="gyms-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Alege-ți <span>filiala</span></h2>
+            <p>Cele mai bune săli de sport din Moldova</p>
+        </div>
+
+        <div class="gyms-grid">
+            {% for gym in gyms %}
+            <div class="gym-card">
+                <div class="gym-image">
+                    <img src="{{ gym.image_url }}" alt="{{ gym.name }}" style="width: 100%; height: 220px; object-fit: cover;">
+                </div>
+                <div class="gym-body">
+                    <h3>{{ gym.name }}</h3>
+                    <p class="gym-address"><i class="fas fa-map-marker-alt"></i> {{ gym.address }}</p>
+                    <p class="gym-description">{{ gym.description[:120] }}...</p>
+                    <div class="gym-footer">
+                        <div class="gym-rating">
+                            {% if gym.average_rating > 0 %}
+                                {% for i in range(gym.average_rating|round(0,'floor')|int) %}
+                                    <i class="fas fa-star" style="color: #ffc107;"></i>
+                                {% endfor %}
+                                {% for i in range(5 - gym.average_rating|round(0,'floor')|int) %}
+                                    <i class="far fa-star" style="color: #ffc107;"></i>
+                                {% endfor %}
+                                <span>({{ gym.reviews_count }})</span>
+                            {% else %}
+                                <span>Nicio recenzie</span>
+                            {% endif %}
+                        </div>
+                        <a href="{{ url_for('gym_detail', gym_id=gym.id) }}" class="btn-card">Vezi detalii →</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

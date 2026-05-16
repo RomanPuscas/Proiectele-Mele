@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymReviews Moldova - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <i class="fas fa-dumbbell"></i> GYM<span>Reviews</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Acasă</a>
+                
+                {% if current_user.is_authenticated %}
+                    <!-- Afișează când utilizatorul e autentificat -->
+                    <a href="{{ url_for('my_reviews') }}">Recenziile mele</a>
+                    <div class="user-menu">
+                        <span class="user-name">
+                            <i class="fas fa-user-circle"></i> {{ current_user.username }}
+                        </span>
+                        <a href="{{ url_for('logout') }}" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Delogare
+                        </a>
+                    </div>
+                {% else %}
+                    <!-- Afișează când utilizatorul NU e autentificat -->
+                    <a href="{{ url_for('login') }}" class="btn-outline">Autentificare</a>
+                    <a href="{{ url_for('register') }}" class="btn-primary-nav">Înregistrare</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="messages">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <i class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-dumbbell"></i> GYM<span>Reviews</span>
+                    </div>
+                    <p>Găsește cea mai bună sală de sport din Moldova. Recenzii reale de la utilizatori reali.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Link-uri rapide</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Acasă</a></li>
+                        {% if current_user.is_authenticated %}
+                            <li><a href="{{ url_for('my_reviews') }}">Recenziile mele</a></li>
+                            <li><a href="{{ url_for('logout') }}">Delogare</a></li>
+                        {% else %}
+                            <li><a href="{{ url_for('login') }}">Autentificare</a></li>
+                            <li><a href="{{ url_for('register') }}">Înregistrare</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +373 22 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@gymreviews.md</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Chișinău, Moldova</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GymReviews Moldova. Toate drepturile rezervate.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
